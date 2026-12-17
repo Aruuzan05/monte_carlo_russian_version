@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+.streamlit/secrets.toml
+.streamlit/secrets.toml.example
+tests/
+docs/
+venv/
+.venv/
+data/
+archive-*/
+*.md
+.git/

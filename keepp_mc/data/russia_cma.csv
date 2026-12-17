@@ -1,0 +1,11 @@
+asset,sleeve,category,local_ccy,benchmark,ret_usd,vol_usd,ret_rub,vol_rub,liquidity,return_method,vol_method
+RUB cash,Cash,FI,RUB,Key rate / RUSFAR money-market funds,5.0803,19.4583,8.7918,0.5,T0,Average key-rate path (CBR 2027 forecast → neutral = π + r*) + MMF spread,"Cash vol in RUB (0.5) combined with RUB/USD vol, ρ = 0"
+CNY cash,Cash,FI,CNY,RUSFARCNY / CNY repo,4.0,5.2348,7.6733,19.4948,T0,Flat CNY money-market rate,CNY/USD vol
+OFZ floaters (ОФЗ-ПК),Fixed income RUB,FI,RUB,OFZ 29xxx basket (RUONIA-linked),5.3701,20.2436,9.0918,1.5,T1,Cash path + floater spread,"1.5% in RUB (judgement) combined with RUB/USD vol, ρ = 0.5"
+OFZ fixed (ОФЗ-ПД),Fixed income RUB,FI,RUB,RGBITR (MOEX),10.0263,25.5847,13.9124,8.8552,T1,Constant-duration fund: yield converges from RGBI YTM to neutral + term premium,D_mod × σ(Δy) in RUB; FX overlay with ρ implied from monthly data
+RUB corp AA fixed (Cbonds),Fixed income RUB,FI,RUB,Cbonds CBI AA Group Index (175307),9.8918,23.6926,13.7732,5.6096,T1–T2,"Constant-duration fund: yield from Cbonds AA YTM (18.08%) to OFZ* + AA spread, less loss",Cbonds AA fixed realised in RUB (monthly; 01.2019–03.2022 back-filled with β × MOEX RUCBTR3YNS); FX overlay with ρ implied from RUCBTRNS
+RUB corp AA FRN (Cbonds),Fixed income RUB,FI,RUB,Cbonds CBI AA Group FRN Index (221119),6.2878,20.4157,10.0419,1.8074,T1–T2,Key-rate path + AA floater margin − expected loss,"Cbonds AA FRN realised in RUB (monthly, 12 months only); FX overlay with ρ = 0.5"
+OFZ in CNY,FX bonds,FI,CNY,ОФЗ 29/33/36 CNY basket,7.87,10.3779,11.68,21.8384,T1,Constant-duration fund on the OFZ-CNY basket (flat curve),D × σ(Δy) from RUCNYTR; FX overlay with CNY/USD
+CNY corporate IG,FX bonds,FI,CNY,RUCNYTR (MOEX) / AAA basket,8.03,6.0013,11.8457,19.8849,T2,"Constant-duration fund on the AAA basket, less loss",D × σ(Δy) from RUCNYTR; FX overlay with CNY/USD
+Russian equities,Equity,EQ,RUB,MCFTR (RUB) / RTSI (USD); vol via RVI,12.4629,28.0035,16.4351,20.7214,T1,Grinold-Kroner: DY + nominal EPS growth − dilution + P/E re-rating,½ (RVI mean − VRP) + ½ RTS realised (monthly)
+Gold,Real assets,ALT,USD,GLDRUB_TOM / gold БПИФ,4.0375,18.7201,7.7121,24.7603,T1,US inflation + real return (USD),"Realised gold in USD, post-2022 monthly (full sample has gaps)"
